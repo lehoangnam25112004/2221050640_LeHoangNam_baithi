@@ -1,0 +1,18 @@
+@model ChuanDauRa
+<div class="modal fade" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modal-title">Chi tiết chuẩn đầu ra</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <dl class="modal-body row mb-0">
+                <dt class="col-sm-4">Mã chuẩn</dt><dd class="col-sm-8">@Model.MaChuan</dd>
+                <dt class="col-sm-4">Tên chuẩn</dt><dd class="col-sm-8">@Model.TenChuan</dd>
+                <dt class="col-sm-4">Mức độ</dt><dd class="col-sm-8">@Model.MucDo</dd>
+                <dt class="col-sm-4">Mô tả</dt><dd class="col-sm-8">@(Model.MoTa ?? "Chưa có mô tả")</dd>
+                <dt class="col-sm-4">Số kết quả</dt><dd class="col-sm-8">@Model.KetQuaDanhGias.Count</dd>
+            </dl>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,128 @@
+@model ImportPageViewModel
+@{
+    ViewData["Title"] = "Import kết quả từ Excel";
+}
+
+<section>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <p class="text-primary fw-semibold text-uppercase small mb-1">Nhập dữ liệu</p>
+            <h1 class="h2 mb-1">Import kết quả từ Excel</h1>
+            <p class="text-secondary mb-0">Xem trước và kiểm tra dữ liệu trước khi ghi vào cơ sở dữ liệu.</p>
+        </div>
+        <a class="btn btn-outline-secondary" asp-controller="KetQuaDanhGia" asp-action="Index">Danh sách kết quả</a>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Result is not null)
+    {
+        <div class="alert alert-success" role="status">
+            Hoàn tất import: đã thêm @Model.Result.Added, cập nhật @Model.Result.Updated, bỏ qua @Model.Result.Skipped.
+        </div>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-2"><div class="import-stat"><span>Hợp lệ</span><strong>@Model.Result.ValidRows</strong></div></div>
+            <div class="col-6 col-lg-2"><div class="import-stat"><span>Có lỗi</span><strong>@Model.Result.ErrorRows</strong></div></div>
+            <div class="col-6 col-lg-2"><div class="import-stat"><span>Dòng trùng</span><strong>@Model.Result.DuplicateRows</strong></div></div>
+            <div class="col-6 col-lg-2"><div class="import-stat"><span>Thêm mới</span><strong>@Model.Result.Added</strong></div></div>
+            <div class="col-6 col-lg-2"><div class="import-stat"><span>Cập nhật</span><strong>@Model.Result.Updated</strong></div></div>
+            <div class="col-6 col-lg-2"><div class="import-stat"><span>Bỏ qua</span><strong>@Model.Result.Skipped</strong></div></div>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h2 class="h5">1. Tải file mẫu và chọn file</h2>
+            <p class="text-secondary">Chấp nhận file .xlsx tối đa 5 MB và 2.000 dòng dữ liệu.</p>
+            <a class="btn btn-outline-primary mb-3" asp-action="Template">Tải file Excel mẫu</a>
+            <form asp-action="Preview" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-8">
+                        <label for="excel-file" class="form-label">Chọn file .xlsx</label>
+                        <input id="excel-file" name="file" type="file" accept=".xlsx" class="form-control" required />
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">Kiểm tra và xem trước</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.Preview is not null)
+    {
+        var preview = Model.Preview;
+        <section aria-labelledby="preview-title">
+            <h2 id="preview-title" class="h5 mb-3">2. Xem trước dữ liệu</h2>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge text-bg-primary">Hợp lệ: @preview.ValidRows</span>
+                <span class="badge text-bg-danger">Có lỗi: @preview.ErrorRows</span>
+                <span class="badge text-bg-warning">Trùng trong file: @preview.FileDuplicates</span>
+                <span class="badge text-bg-info">Trùng trong CSDL: @preview.ExistingDuplicates</span>
+            </div>
+            @if (preview.FileDuplicates > 0)
+            {
+                <div class="alert alert-warning">Các dòng trùng trong file được loại khỏi lần import này. Hãy sửa file và tải lại nếu cần nhập các dòng đó.</div>
+            }
+            @if (preview.ExistingDuplicates > 0)
+            {
+                <div class="alert alert-warning">Chọn Ghi đè để cập nhật bản ghi hiện có (giữ nguyên Id), hoặc Bỏ qua để chỉ thêm bản ghi mới.</div>
+            }
+            @if (preview.ErrorRows > 0)
+            {
+                <div class="alert alert-danger">Các dòng lỗi sẽ không được ghi. Những dòng hợp lệ khác vẫn có thể được xác nhận.</div>
+            }
+            <div class="table-responsive mb-3">
+                <table class="table table-sm table-striped align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Dòng</th><th>Mã sinh viên</th><th>Họ tên</th><th>Điểm</th>
+                            <th>Ngày đánh giá</th><th>Mã chuẩn</th><th>Kết quả kiểm tra</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in preview.Rows)
+                        {
+                            <tr class="@(row.Errors.Count > 0 ? "table-danger" : string.Empty)">
+                                <td>@row.RowNumber</td>
+                                <td>@row.MaSinhVien</td>
+                                <td>@row.HoTenSinhVien</td>
+                                <td>@row.DiemDanhGia</td>
+                                <td>@row.NgayDanhGia</td>
+                                <td>@row.MaChuan</td>
+                                <td>
+                                    @if (row.Errors.Count > 0)
+                                    {
+                                        <span class="text-danger">@string.Join(" ", row.Errors)</span>
+                                    }
+                                    else if (row.IsDatabaseDuplicate)
+                                    {
+                                        <span class="text-warning-emphasis">Trùng bản ghi đang có</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-success">Hợp lệ</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (preview.CanConfirm)
+            {
+                <form asp-action="Confirm" method="post" class="d-flex flex-wrap gap-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="token" value="@preview.Token" />
+                    <button type="submit" name="mode" value="@AssessmentImportMode.Skip" class="btn btn-outline-primary">Bỏ qua trùng, chỉ thêm mới</button>
+                    <button type="submit" name="mode" value="@AssessmentImportMode.Overwrite" class="btn btn-danger">Ghi đè dữ liệu trùng</button>
+                </form>
+                <p class="small text-secondary mt-2 mb-0">Các dòng lỗi và trùng trong file không được ghi; hai lựa chọn chỉ áp dụng cho bản ghi trùng trong CSDL.</p>
+            }
+        </section>
+    }
+</section>

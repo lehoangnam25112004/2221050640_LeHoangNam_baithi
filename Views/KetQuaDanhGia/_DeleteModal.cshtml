@@ -1,0 +1,24 @@
+@model KetQuaDanhGia
+<div class="modal fade" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-action="DeleteConfirmed" method="post" class="ajax-crud-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modal-title">Xác nhận xóa kết quả</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger d-none ajax-validation-summary" role="alert"></div>
+                    Bạn có chắc muốn xóa kết quả của <strong>@Model.MaSinhVien - @Model.HoTenSinhVien</strong>
+                    cho chuẩn <strong>@Model.ChuanDauRa?.MaChuan</strong>?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

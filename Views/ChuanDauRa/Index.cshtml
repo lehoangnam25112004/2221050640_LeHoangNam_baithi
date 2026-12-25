@@ -1,0 +1,36 @@
+@model ChuanDauRaListViewModel
+@{
+    ViewData["Title"] = "Quản lý chuẩn đầu ra";
+}
+
+<section class="ajax-crud-section"
+         data-table-url="@Url.Action("Table", "ChuanDauRa")"
+         data-entity-label="chuẩn đầu ra">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <p class="text-primary fw-semibold text-uppercase small mb-1">Danh mục</p>
+            <h1 class="h2 mb-1">Chuẩn đầu ra</h1>
+            <p class="text-secondary mb-0">Quản lý các chuẩn đầu ra tin học.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-modal-url="@Url.Action("Create", "ChuanDauRa")">Thêm chuẩn đầu ra</button>
+    </div>
+    <form class="ajax-search-form row g-2 mb-3" role="search">
+        <div class="col-12 col-sm-8 col-md-5">
+            <label for="standard-search" class="visually-hidden">Tìm chuẩn đầu ra</label>
+            <input id="standard-search" name="searchTerm" value="@Model.SearchTerm" class="form-control"
+                   type="search" placeholder="Tìm mã, tên hoặc mức độ..." />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Tìm kiếm</button>
+        </div>
+    </form>
+    <div class="table-container">
+        <partial name="_ChuanDauRaTable" model="Model" />
+    </div>
+    <div id="modal-placeholder"></div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/modal-crud.js" asp-append-version="true"></script>
+}

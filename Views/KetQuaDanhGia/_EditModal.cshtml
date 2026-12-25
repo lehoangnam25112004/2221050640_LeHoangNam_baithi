@@ -1,0 +1,55 @@
+@model KetQuaDanhGiaFormViewModel
+<div class="modal fade" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="ajax-crud-form">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modal-title">Chỉnh sửa kết quả đánh giá</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger d-none ajax-validation-summary" role="alert"></div>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label asp-for="MaSinhVien" class="form-label">Mã sinh viên</label>
+                            <input asp-for="MaSinhVien" class="form-control" />
+                            <span asp-validation-for="MaSinhVien" class="text-danger"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="HoTenSinhVien" class="form-label">Họ tên sinh viên</label>
+                            <input asp-for="HoTenSinhVien" class="form-control" />
+                            <span asp-validation-for="HoTenSinhVien" class="text-danger"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="DiemDanhGia" class="form-label">Điểm đánh giá</label>
+                            <input asp-for="DiemDanhGia" class="form-control" type="number" min="0" max="10" step="0.1" />
+                            <span asp-validation-for="DiemDanhGia" class="text-danger"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="NgayDanhGia" class="form-label">Ngày đánh giá</label>
+                            <input asp-for="NgayDanhGia" class="form-control" type="date" />
+                            <span asp-validation-for="NgayDanhGia" class="text-danger"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="ChuanDauRaId" class="form-label">Chuẩn đầu ra</label>
+                            <select asp-for="ChuanDauRaId" class="form-select">
+                                <option value="">-- Chọn chuẩn đầu ra --</option>
+                                @foreach (var standard in Model.Standards)
+                                {
+                                    <option value="@standard.Id">@standard.MaChuan - @standard.TenChuan</option>
+                                }
+                            </select>
+                            <span asp-validation-for="ChuanDauRaId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+@model ChuanDauRaFormViewModel
+<div class="modal fade" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="ajax-crud-form">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modal-title">Chỉnh sửa chuẩn đầu ra</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger d-none ajax-validation-summary" role="alert"></div>
+                    <div class="mb-3">
+                        <label asp-for="MaChuan" class="form-label">Mã chuẩn</label>
+                        <input asp-for="MaChuan" class="form-control" />
+                        <span asp-validation-for="MaChuan" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="TenChuan" class="form-label">Tên chuẩn</label>
+                        <input asp-for="TenChuan" class="form-control" />
+                        <span asp-validation-for="TenChuan" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="MucDo" class="form-label">Mức độ</label>
+                        <input asp-for="MucDo" class="form-control" />
+                        <span asp-validation-for="MucDo" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="MoTa" class="form-label">Mô tả</label>
+                        <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="MoTa" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

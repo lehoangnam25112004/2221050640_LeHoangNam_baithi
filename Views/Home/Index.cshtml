@@ -1,8 +1,64 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="mb-4">
+    <div class="mb-4">
+        <p class="text-primary fw-semibold text-uppercase small mb-1">Bảng điều khiển</p>
+        <h1 class="display-6 fw-bold mb-2">Quản lý chuẩn đầu ra Tin học</h1>
+        <p class="text-secondary mb-0">Theo dõi chuẩn đầu ra và kết quả đánh giá của sinh viên.</p>
+    </div>
+    <div class="row g-3">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Chuẩn đầu ra</p>
+                    <p class="display-6 fw-bold mb-0">@Model.TotalStandards</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Sinh viên được đánh giá</p>
+                    <p class="display-6 fw-bold mb-0">@Model.TotalStudentAssessments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dashboard-card dashboard-card-success h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Đạt (từ 5 điểm)</p>
+                    <p class="display-6 fw-bold mb-0">@Model.PassedAssessments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dashboard-card dashboard-card-warning h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Chưa đạt</p>
+                    <p class="display-6 fw-bold mb-0">@Model.NotPassedAssessments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-3 mt-2">
+        <div class="col-md-6">
+            <a class="card quick-link h-100 text-decoration-none shadow-sm" asp-controller="ChuanDauRa" asp-action="Index">
+                <div class="card-body">
+                    <h2 class="h5 text-dark">Quản lý chuẩn đầu ra</h2>
+                    <p class="text-secondary mb-0">Thêm, cập nhật và tra cứu các chuẩn tin học.</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a class="card quick-link h-100 text-decoration-none shadow-sm" asp-controller="KetQuaDanhGia" asp-action="Index">
+                <div class="card-body">
+                    <h2 class="h5 text-dark">Quản lý kết quả đánh giá</h2>
+                    <p class="text-secondary mb-0">Theo dõi kết quả theo sinh viên và chuẩn đầu ra.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,69 @@
+@model KetQuaDanhGiaListViewModel
+
+<div class="table-responsive" data-current-page="@Model.CurrentPage">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Mã sinh viên</th>
+                <th>Họ tên</th>
+                <th>Chuẩn đầu ra</th>
+                <th>Điểm</th>
+                <th>Ngày đánh giá</th>
+                <th>Kết quả</th>
+                <th class="text-end">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="7" class="text-center text-secondary py-4">Không tìm thấy kết quả đánh giá phù hợp.</td></tr>
+            }
+            else
+            {
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.MaSinhVien</td>
+                        <td>@item.HoTenSinhVien</td>
+                        <td>@item.MaChuan - @item.TenChuan</td>
+                        <td>@item.DiemDanhGia.ToString("0.##")</td>
+                        <td>@item.NgayDanhGia.ToString("dd/MM/yyyy")</td>
+                        <td><span class="badge @(item.DiemDanhGia >= 5 ? "text-bg-success" : "text-bg-warning")">@(item.DiemDanhGia >= 5 ? "Đạt" : "Chưa đạt")</span></td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Thao tác kết quả @item.MaSinhVien">
+                                <a class="btn btn-outline-secondary" href="@Url.Action("Details", "KetQuaDanhGia", new { id = item.Id })"
+                                   data-modal-url="@Url.Action("Details", "KetQuaDanhGia", new { id = item.Id })">Chi tiết</a>
+                                <a class="btn btn-outline-primary" href="@Url.Action("Edit", "KetQuaDanhGia", new { id = item.Id })"
+                                   data-modal-url="@Url.Action("Edit", "KetQuaDanhGia", new { id = item.Id })">Sửa</a>
+                                <a class="btn btn-outline-danger" href="@Url.Action("Delete", "KetQuaDanhGia", new { id = item.Id })"
+                                   data-modal-url="@Url.Action("Delete", "KetQuaDanhGia", new { id = item.Id })">Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <small class="text-secondary">Tổng số: @Model.TotalItems</small>
+    <nav aria-label="Phân trang kết quả đánh giá">
+        <ul class="pagination pagination-sm mb-0">
+            <li class="page-item @(Model.CurrentPage <= 1 ? "disabled" : string.Empty)">
+                <a class="page-link" href="@Url.Action("Table", "KetQuaDanhGia", new { searchTerm = Model.SearchTerm, page = Model.CurrentPage - 1 })"
+                   data-page="@(Model.CurrentPage - 1)">Trang trước</a>
+            </li>
+            @for (var number = 1; number <= Model.TotalPages; number++)
+            {
+                <li class="page-item @(number == Model.CurrentPage ? "active" : string.Empty)">
+                    <a class="page-link" href="@Url.Action("Table", "KetQuaDanhGia", new { searchTerm = Model.SearchTerm, page = number })"
+                       data-page="@number" aria-current="@(number == Model.CurrentPage ? "page" : null)">@number</a>
+                </li>
+            }
+            <li class="page-item @(Model.CurrentPage >= Model.TotalPages ? "disabled" : string.Empty)">
+                <a class="page-link" href="@Url.Action("Table", "KetQuaDanhGia", new { searchTerm = Model.SearchTerm, page = Model.CurrentPage + 1 })"
+                   data-page="@(Model.CurrentPage + 1)">Trang sau</a>
+            </li>
+        </ul>
+    </nav>
+</div>

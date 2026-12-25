@@ -1,0 +1,39 @@
+@model KetQuaDanhGiaListViewModel
+@{
+    ViewData["Title"] = "Quản lý kết quả đánh giá";
+}
+
+<section class="ajax-crud-section"
+         data-table-url="@Url.Action("Table", "KetQuaDanhGia")"
+         data-entity-label="kết quả đánh giá">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <p class="text-primary fw-semibold text-uppercase small mb-1">Đánh giá sinh viên</p>
+            <h1 class="h2 mb-1">Kết quả đánh giá</h1>
+            <p class="text-secondary mb-0">Theo dõi kết quả theo từng chuẩn đầu ra.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-modal-url="@Url.Action("Create", "KetQuaDanhGia")">Thêm kết quả</button>
+    </div>
+    <form class="ajax-search-form row g-2 mb-3" role="search">
+        <div class="col-12 col-sm-8 col-md-5">
+            <label for="assessment-search" class="visually-hidden">Tìm kết quả đánh giá</label>
+            <input id="assessment-search" name="searchTerm" value="@Model.SearchTerm" class="form-control"
+                   type="search" placeholder="Tìm mã sinh viên, họ tên hoặc chuẩn..." />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Tìm kiếm</button>
+        </div>
+        <div class="col-auto">
+            <a class="btn btn-outline-secondary" asp-controller="Import" asp-action="Index">Import Excel</a>
+        </div>
+    </form>
+    <div class="table-container">
+        <partial name="_KetQuaDanhGiaTable" model="Model" />
+    </div>
+    <div id="modal-placeholder"></div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/modal-crud.js" asp-append-version="true"></script>
+}
